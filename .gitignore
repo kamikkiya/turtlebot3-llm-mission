@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+
+# ROS build artifacts
+build/
+devel/
+logs/
+*.pyc
+
+# Temp mission files
+/tmp/mission_*.json
+
+# API keys — never commit these
+.env
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Word/doc temp files
+~$*.docx

@@ -1,0 +1,51 @@
+[
+  {
+    "_comment": "Paste any of these into mission_validator.py to test without the LLM",
+    "mission_id": "perimeter-patrol-x2",
+    "description": "Patrol the rectangular perimeter of the world twice and return to start",
+    "robot": "turtlebot3",
+    "waypoints": [
+      {"x":  0.0, "y":  0.0, "theta":  0.0,  "label": "origin"},
+      {"x":  3.0, "y":  0.0, "theta":  1.57,  "label": "east"},
+      {"x":  3.0, "y":  3.0, "theta":  3.14,  "label": "north-east"},
+      {"x": -3.0, "y":  3.0, "theta": -1.57,  "label": "north-west"},
+      {"x": -3.0, "y": -3.0, "theta":  0.0,   "label": "south-west"},
+      {"x":  3.0, "y": -3.0, "theta":  1.57,  "label": "south-east"}
+    ],
+    "loops": 2,
+    "return_to_start": true,
+    "max_linear_speed": 0.20,
+    "max_angular_speed": 1.0
+  },
+  {
+    "mission_id": "inspection-route",
+    "description": "Drive the inspection route visiting four corners and return to start",
+    "robot": "turtlebot3",
+    "waypoints": [
+      {"x":  0.0, "y":  0.0, "theta":  0.0,   "label": "home"},
+      {"x":  2.0, "y":  0.0, "theta":  1.57,  "label": "checkpoint-A"},
+      {"x":  2.0, "y":  2.0, "theta":  3.14,  "label": "checkpoint-B"},
+      {"x":  0.0, "y":  2.0, "theta": -1.57,  "label": "checkpoint-C"},
+      {"x":  0.0, "y":  0.0, "theta":  0.0,   "label": "home-return"}
+    ],
+    "loops": 1,
+    "return_to_start": false,
+    "max_linear_speed": 0.15,
+    "max_angular_speed": 0.8
+  },
+  {
+    "mission_id": "simple-square",
+    "description": "Drive a 2-metre square loop once",
+    "robot": "turtlebot3",
+    "waypoints": [
+      {"x":  2.0, "y":  0.0, "theta":  1.57,  "label": "corner-1"},
+      {"x":  2.0, "y":  2.0, "theta":  3.14,  "label": "corner-2"},
+      {"x":  0.0, "y":  2.0, "theta": -1.57,  "label": "corner-3"},
+      {"x":  0.0, "y":  0.0, "theta":  0.0,   "label": "start"}
+    ],
+    "loops": 1,
+    "return_to_start": false,
+    "max_linear_speed": 0.18,
+    "max_angular_speed": 1.0
+  }
+]

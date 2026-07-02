@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TurtleBot3MissionPlan",
+  "description": "Validated mission plan for TurtleBot3 ground robot navigation",
+  "type": "object",
+  "required": ["mission_id", "description", "robot", "waypoints"],
+  "additionalProperties": false,
+  "properties": {
+    "mission_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique mission identifier (kebab-case)"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable summary of the mission intent"
+    },
+    "robot": {
+      "type": "string",
+      "enum": ["turtlebot3"],
+      "description": "Target robot type"
+    },
+    "waypoints": {
+      "type": "array",
+      "description": "Ordered navigation waypoints in the robot odom frame (metres from start)",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["x", "y"],
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": -10.0,
+            "maximum": 10.0,
+            "description": "X position in metres from origin"
+          },
+          "y": {
+            "type": "number",
+            "minimum": -10.0,
+            "maximum": 10.0,
+            "description": "Y position in metres from origin"
+          },
+          "theta": {
+            "type": "number",
+            "minimum": -3.14159,
+            "maximum": 3.14159,
+            "description": "Final heading in radians (0=east, 1.57=north, -1.57=south, ±3.14=west)"
+          },
+          "label": {
+            "type": "string",
+            "description": "Optional human-readable waypoint name"
+          }
+        }
+      }
+    },
+    "loops": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 1,
+      "description": "How many times to repeat the full waypoint sequence"
+    },
+    "return_to_start": {
+      "type": "boolean",
+      "default": false,
+      "description": "Append the first waypoint at the end so the robot returns home"
+    },
+    "max_linear_speed": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.26,
+      "description": "Max forward speed in m/s. TurtleBot3 Burger hardware limit: 0.26 m/s"
+    },
+    "max_angular_speed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1.82,
+      "description": "Max rotation speed in rad/s. TurtleBot3 Burger hardware limit: 1.82 rad/s"
+    }
+  }
+}

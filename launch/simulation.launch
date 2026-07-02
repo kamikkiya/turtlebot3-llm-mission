@@ -1,0 +1,66 @@
+<!--
+  simulation.launch
+  Launches TurtleBot3 Burger in the turtlebot3_world Gazebo environment
+  with RViz for visualisation.
+
+  Usage:
+    roslaunch turtlebot3_llm_mission simulation.launch
+    roslaunch turtlebot3_llm_mission simulation.launch model:=waffle
+-->
+<launch>
+  <!-- ── arguments ─────────────────────────────────────────────────────────── -->
+  <arg name="model"   default="burger"
+       doc="TurtleBot3 model: burger | waffle | waffle_pi"/>
+  <arg name="x_pos"  default="0.0"/>
+  <arg name="y_pos"  default="0.0"/>
+  <arg name="z_pos"  default="0.0"/>
+  <arg name="yaw"    default="0.0"/>
+  <arg name="rviz"   default="true"
+       doc="Set false to skip RViz (e.g. in headless environments)"/>
+
+  <!-- ── global sim time ───────────────────────────────────────────────────── -->
+  <param name="use_sim_time" value="true"/>
+
+  <!-- ── set the model env var so turtlebot3 packages pick the right URDF ─── -->
+  <env name="TURTLEBOT3_MODEL" value="$(arg model)"/>
+
+  <!-- ── Gazebo with the bundled TurtleBot3 world ─────────────────────────── -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name"
+         value="$(find turtlebot3_gazebo)/worlds/empty.world"/>
+    <arg name="paused"   value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui"      value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug"    value="false"/>
+    <arg name="verbose"  value="false"/>
+  </include>
+
+  <!-- ── robot description from xacro ─────────────────────────────────────── -->
+  <param name="robot_description"
+    command="$(find xacro)/xacro
+             $(find turtlebot3_description)/urdf/turtlebot3_$(arg model).urdf.xacro"/>
+
+  <!-- ── spawn the robot into Gazebo ──────────────────────────────────────── -->
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_turtlebot3"
+        args="-urdf
+              -model turtlebot3_$(arg model)
+              -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos)
+              -Y $(arg yaw)
+              -param robot_description"
+        output="screen"/>
+
+  <!-- ── publish /tf from robot_description joint states ──────────────────── -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher"
+        name="robot_state_publisher">
+    <param name="publish_frequency" value="50.0"/>
+    <param name="tf_prefix"         value=""/>
+  </node>
+
+  <!-- ── RViz (odom frame — no navigation stack needed) ───────────────────── -->
+  <group if="$(arg rviz)">
+    <node pkg="rviz" type="rviz" name="rviz" output="screen"
+          args="-d $(find turtlebot3_llm_mission)/rviz/mission.rviz"/>
+  </group>
+
+</launch>
